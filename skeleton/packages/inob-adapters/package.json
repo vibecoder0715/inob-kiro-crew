@@ -1,0 +1,24 @@
+{
+  "name": "@inob/adapters",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Core inob adapters: render (VRM, GLB, sprite, procedural), LLM clients (OpenAI-compatible, Ollama native, Anthropic, Gemini), and core TTS chain.",
+  "license": "MIT",
+  "exports": {
+    "./render": { "types": "./dist/render/index.d.ts", "default": "./dist/render/index.js" },
+    "./llm": { "types": "./dist/llm/index.d.ts", "default": "./dist/llm/index.js" },
+    "./tts": { "types": "./dist/tts/index.d.ts", "default": "./dist/tts/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -b" },
+  "dependencies": {
+    "@inob/core": "0.1.0",
+    "@pixiv/three-vrm": "^3.6.0",
+    "@pixiv/three-vrm-animation": "^3.6.0",
+    "pixi.js": "^8.23.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}

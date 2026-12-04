@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "skeleton/packages/inob-core" },
+    { "path": "skeleton/packages/inob-adapters" },
+    { "path": "skeleton/packages/inob-proxy" },
+    { "path": "skeleton/packages/inob-runtime" },
+    { "path": "skeleton/tools/inob-scan" },
+    { "path": "skeleton-tools/packages/inob-tools" }
+  ]
+}

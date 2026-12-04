@@ -1,0 +1,17 @@
+{
+  "name": "@inob/runtime",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "inob browser runtime: ObjectHandle, typed events, speech arbitration, lip sync, and mic/motion wiring.",
+  "license": "MIT",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -b" },
+  "dependencies": {
+    "@inob/adapters": "0.1.0",
+    "@inob/core": "0.1.0",
+    "@inob/proxy": "0.1.0"
+  }
+}

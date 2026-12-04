@@ -1,0 +1,67 @@
+# inob object blueprint. This is the only file in skeleton/objects/ that is committed to git.
+#
+#   1. Copy this folder to skeleton/objects/<your-object-name>/  (or run `npm run new:object -- <id>`)
+#   2. Rename sample.yaml to object.yaml
+#   3. Put your model in the same folder (model.glb, model.vrm, or sprite.json + sprite.png)
+#   4. Point your app's inobServerPlugin({ objectsDir }) at your objects folder (no manual scan needed)
+#
+# Everything else in skeleton/objects/ is gitignored, so keys you paste below never leave your machine.
+# The loader ignores this sample folder.
+#
+# object.yaml holds what the object IS (model, persona, brain, voice, sounds).
+# What it DOES (HP, quizzes, reactions, offline lines) lives in your TypeScript app.
+name: Hu Tao                          # Display name (required)
+id: hu-tao                            # Optional; defaults to the folder name
+model: model.vrm                      # Required: .glb, .vrm, or Aseprite/TexturePacker .json, inside this folder
+tags: [assistant, character]          # Optional tags, e.g. rt.addObjectsByTag(["character"])
+idle_action: Idle                     # Optional default idle animation
+procedural: true                      # Optional: add hop/spin/shake/lunge/squash/idle-bob even if the model has clips
+alias:                                # Optional: friendly names -> real clip names in the model
+  Wave: ArmWave_01
+# Personality sent to the AI: inline text, OR a file in this folder like `persona: persona.md`
+persona: |
+  This is Hu Tao, the playful 77th Director of the Wangsheng Funeral Parlor.
+  Speak in short, witty sentences. React naturally to user movements and speech.
+# AI brain chain, tried in order. Keys and local URLs go right here (no .env needed).
+# They stay on the server: the browser never sees api_key or base_url.
+brain:
+  - provider: ollama                  # Local example (no key needed): `ollama pull qwen3:8b`
+    model: qwen3:8b
+    base_url: http://127.0.0.1:11434/v1
+    think: false                      # Skip reasoning tokens for fast replies (recommended for qwen3 / deepseek-r1)
+    timeout_ms: 15000                 # Time to first token before trying the next entry (local models need warm-up)
+  - provider: gemini                  # Cloud example (fallback, or put it first)
+    model: gemini-2.5-flash-lite
+    api_key: ""                       # Paste your key here (stays server-side). Empty = this entry is skipped.
+    timeout_ms: 8000
+  # Other providers: openai, anthropic, groq, openrouter, nvidia, deepseek, mistral, gemini-openai,
+  # lmstudio, llamacpp, vllm, koboldcpp, oobabooga. Any other OpenAI-compatible server: set base_url.
+# Optional AI overrides. OMIT actions / expressions / parts to let the AI use every clip,
+# expression, and part the model has.
+ai:
+  enabled: true                       # false = a non-AI puppet controlled only by your TypeScript code
+  max_tokens: 150
+  history: 8                          # Past turns sent with each request
+  # actions: [Idle, Wave]             # Allow-list, only if you want to hide some animations from the AI
+  # expressions: [happy, angry]       # Allow-list
+  # parts: [Head]                     # Allow-list
+# Voice (pick one provider: none | webspeech | gpt-sovits | kokoro | alltalk | elevenlabs | openai)
+voice:
+  provider: gpt-sovits
+  base_url: http://127.0.0.1:9880     # Your voice server (gpt-sovits / alltalk / kokoro), or a custom OpenAI-compatible TTS URL
+  ref_audio: voice/ref.wav            # 3-10 s clip, strictly inside THIS object's folder
+  ref_text: voice/ref.txt             # Words spoken in ref_audio: inline text OR a .txt file in THIS folder
+  text_lang: en
+  # kokoro_voice: af_heart            # provider: kokoro (Kokoro-FastAPI server via base_url, or in-browser ONNX when opted in)
+  # voice_id: alloy                   # provider: elevenlabs (voice id) or openai (voice name)
+  # api_key: ""                       # provider: elevenlabs or openai (stays server-side)
+  fallback:                           # Browser voice used when the voice server is unreachable (or `fallback: false`)
+    preset: girl                      # boy | girl | man | woman | old | robot
+    pitch: 1.2
+    rate: 1.05
+    lang: en-US
+# Prerecorded clips, strictly inside THIS object's folder. Play them from TypeScript: obj.playSound("hit")
+sounds:
+  hit: sounds/hit.wav
+  happy: sounds/laugh.mp3
+  sad: sounds/sigh.wav

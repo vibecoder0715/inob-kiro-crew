@@ -1,0 +1,126 @@
+{
+  "name": "inob-builder",
+  "version": "0.1.0",
+  "displayName": "inob Builder",
+  "description": "Lean Kiro Crew workspace packaging the core inob skeleton and tools so AI builders can scaffold custom interactive 2D/3D characters and apps.",
+  "author": "vibecoder0715",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.14.0",
+  "tags": ["3d", "characters", "gamedev", "scaffolding", "inob"],
+  "jobFamilies": ["engineering", "design"],
+  "iconPath": "assets/icon.png",
+  "highlights": [
+    "Packages only the lean inob skeleton and skeleton-tools packages with showcase apps stripped out",
+    "Bundles the inob-builder agent and modular inob-dev skill covering GLB, VRM, sprites, vision, STT, TTS, and LLM brains",
+    "Exposes MCP agent tools to list characters, scaffold object.yaml blueprints, verify package boundaries, and validate assets",
+    "Includes a Kiro Crew dashboard view for inspecting packages, creating characters, and launching builder prompts"
+  ],
+  "useCases": [
+    "When starting a custom talking 3D/2D character app, chat with inob-builder (backed by the inob-dev skill) to scaffold a new character and TypeScript app on @inob/runtime.",
+    "When adding a GLB, VRM, or 2D sprite asset, call inob_builder_create_object and inob_builder_validate_assets to generate object.yaml from sample.yaml and verify asset rules.",
+    "When wiring camera hand tracking, microphone STT, or TTS voice synthesis in an app, run inob_builder_check_boundaries to keep core, tools, and app imports separated."
+  ],
+  "configuration": [
+    "Enable inob Builder and open it from the Apps sidebar, or invoke @inob-builder directly in chat to customize an interactive character app.",
+    "For TypeScript compilation, tests, and local Vite app development inside the installed folder, run npm install and npm run build."
+  ],
+  "links": [
+    {
+      "label": "Full inob Showcase Repo",
+      "url": "https://github.com/vibecoder0715/inob"
+    },
+    {
+      "label": "Live Demo Showcase",
+      "url": "https://inob.onrender.com"
+    }
+  ],
+  "platform": {
+    "os": ["macos", "linux", "windows"]
+  },
+  "agents": ["agents/inob-builder.json"],
+  "skills": ["skills/inob-dev"],
+  "backend": {
+    "entryPoint": "backend/server.mjs",
+    "type": "node",
+    "port": "auto",
+    "healthCheck": "/health",
+    "routes": "/api/apps/inob-builder"
+  },
+  "agentTools": {
+    "route": "agent-tools",
+    "tools": [
+      {
+        "name": "inob_builder_list_objects",
+        "title": "List inob objects",
+        "description": "Scan skeleton/objects (and sample blueprint if requested) to list configured characters, models, brains, and voice providers.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "includeSample": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "maxResultChars": 20000
+      },
+      {
+        "name": "inob_builder_create_object",
+        "title": "Create an inob object",
+        "description": "Scaffold skeleton/objects/<id>/object.yaml from skeleton/objects/sample/sample.yaml with a valid lowercase kebab-case id and optional display name.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "maxLength": 64 },
+            "displayName": { "type": "string", "maxLength": 120 }
+          },
+          "required": ["id"],
+          "additionalProperties": false
+        },
+        "maxResultChars": 10000
+      },
+      {
+        "name": "inob_builder_check_boundaries",
+        "title": "Check package boundaries",
+        "description": "Run skeleton-tools/scripts/check-boundaries.mjs to verify core skeleton, external tools, and workspace import boundaries.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "maxResultChars": 20000
+      },
+      {
+        "name": "inob_builder_validate_assets",
+        "title": "Validate inob assets",
+        "description": "Validate skeleton/objects with @inob/scan when compiled, or report exact build steps required.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "maxResultChars": 20000
+      }
+    ]
+  },
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/inob-builder",
+        "label": "inob Builder",
+        "icon": "Box",
+        "iconUrl": "icon.png"
+      }
+    ],
+    "sidebar": {
+      "section": "Apps",
+      "order": 20
+    }
+  },
+  "permissions": {
+    "api": [
+      "/apps/inob-builder/api",
+      "/apps/inob-builder/api/*"
+    ],
+    "storage": true
+  }
+}

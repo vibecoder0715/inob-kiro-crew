@@ -1,0 +1,11 @@
+node_modules/
+dist/
+!ui/dist/
+*.tsbuildinfo
+.env
+.env.*
+# Keep only the sample blueprint in skeleton/objects/; local objects & keys stay untracked
+/skeleton/objects/*
+!/skeleton/objects/sample/
+/skeleton/objects/sample/*
+!/skeleton/objects/sample/sample.yaml

@@ -1,0 +1,20 @@
+{
+  "name": "@inob/tools",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "External helper tools for inob: camera vision (MediaPipe Hands/Pose, swipes, body dodge, pointer fallback), microphone STT/VAD/Whisper, extended TTS (Kokoro, ClipCache), and reusable UI input helpers.",
+  "license": "MIT",
+  "exports": {
+    "./vision": { "types": "./dist/vision/index.d.ts", "default": "./dist/vision/index.js" },
+    "./stt": { "types": "./dist/stt/index.d.ts", "default": "./dist/stt/index.js" },
+    "./tts": { "types": "./dist/tts/index.d.ts", "default": "./dist/tts/index.js" },
+    "./ui": { "types": "./dist/ui/index.d.ts", "default": "./dist/ui/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -b" },
+  "dependencies": {
+    "@inob/core": "0.1.0",
+    "@inob/adapters": "0.1.0",
+    "@inob/runtime": "0.1.0"
+  }
+}
